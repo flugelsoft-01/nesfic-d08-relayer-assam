@@ -1,11 +1,12 @@
 import React, { useState, useEffect } from 'react';
-import { Camera, Building2, Sliders, QrCode, FileText, Recycle, BookOpen } from 'lucide-react';
+import { Camera, Building2, Sliders, QrCode, FileText, Recycle, BookOpen, Cpu } from 'lucide-react';
 import { VisionInspector } from './components/VisionInspector';
 import { MrfDashboard } from './components/MrfDashboard';
 import { ProcessTwin } from './components/ProcessTwin';
 import { WorkerLedger } from './components/WorkerLedger';
 import { ProposalHub } from './components/ProposalHub';
 import { TutorialModal } from './components/TutorialModal';
+import { TechnicalModal } from './components/TechnicalModal';
 
 type TabId = 'vision' | 'mrf' | 'twin' | 'ledger' | 'proposal';
 
@@ -26,11 +27,14 @@ function getTabFromHash(): TabId {
 export function App() {
   const [activeTab, setActiveTab] = useState<TabId>(getTabFromHash);
   const [tutorialOpen, setTutorialOpen] = useState(false);
+  const [technicalOpen, setTechnicalOpen] = useState(false);
 
   useEffect(() => {
     const onHashChange = () => {
       if (window.location.hash === '#tutorial') {
         setTutorialOpen(true);
+      } else if (window.location.hash === '#technical-guide-glossary') {
+        setTechnicalOpen(true);
       } else {
         setActiveTab(getTabFromHash());
       }
@@ -69,6 +73,16 @@ export function App() {
               }}
             >
               <BookOpen size={14} /> Tutorial &amp; How to Use
+            </a>
+            <a
+              href="#technical-guide-glossary"
+              className="tutorial-link tech-link"
+              onClick={(e) => {
+                e.preventDefault();
+                setTechnicalOpen(true);
+              }}
+            >
+              <Cpu size={14} /> Tech Stack, Formulas &amp; Glossary
             </a>
             <span className="pill-tag">NESFIC-D-08 · Stream 1</span>
             <span className="pill-tag pill-emerald">SBM(U) Assam · 40 MRFs</span>
@@ -115,6 +129,7 @@ export function App() {
       </footer>
 
       <TutorialModal isOpen={tutorialOpen} onClose={() => setTutorialOpen(false)} />
+      <TechnicalModal isOpen={technicalOpen} onClose={() => setTechnicalOpen(false)} />
     </div>
   );
 }
