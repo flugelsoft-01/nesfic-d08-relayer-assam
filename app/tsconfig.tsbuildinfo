@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/types.ts","./src/components/mrfdashboard.tsx","./src/components/processtwin.tsx","./src/components/proposalhub.tsx","./src/components/tutorialmodal.tsx","./src/components/visioninspector.tsx","./src/components/workerledger.tsx","./src/data/mockdata.ts","./src/data/proposalsections.ts"],"version":"5.9.3"}
